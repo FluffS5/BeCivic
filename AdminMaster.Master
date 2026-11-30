@@ -1,0 +1,77 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminMaster.master.cs" Inherits="BeCivic.AdminMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Admin Panel - BeCivic</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background-color: #f5f7fb;
+        }
+
+        .header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .admin-info {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .navbar {
+            background-color: #3b82f6;
+            padding: 10px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 20px;
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+
+<body>
+<form runat="server">
+
+    <div class="header">
+        <span class="title">ADMIN DASHBOARD</span>
+
+        <div class="admin-info">
+            <asp:Label ID="lblAdmin" runat="server" />
+            <asp:Button ID="btnLogout" runat="server" Text="Logout" OnClick="btnLogout_Click" />
+        </div>
+    </div>
+
+    <div class="navbar">
+        <asp:HyperLink runat="server" NavigateUrl="~/AdminDashboard.aspx">Dashboard</asp:HyperLink>
+        <asp:HyperLink runat="server" NavigateUrl="~/ManageComplaints.aspx">Manage Complaints</asp:HyperLink>
+    </div>
+
+    <div class="content">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </div>
+
+</form>
+</body>
+</html>

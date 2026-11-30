@@ -1,0 +1,195 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="BeCivic.Site1" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>BeCivic</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Times New Roman', serif;
+            background-color: #e6e6e6;
+        }
+
+        /* HEADER */
+        .header {
+            background-color: #2f66d0;
+            color: white;
+            padding: 15px 0 5px 0;
+            position: relative;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 40px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* USER INFO */
+        .user-panel {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .logout-btn {
+            margin-top: 5px;
+            background-color: white;
+            color: #2f66d0;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 10px 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTENT */
+        .content {
+            min-height: 450px;
+            padding: 20px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #2f66d0;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        /* ========================= */
+        /* TOAST NOTIFICATION SYSTEM */
+        /* ========================= */
+
+        .toast {
+            visibility: hidden;
+            min-width: 280px;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 14px 16px;
+            position: fixed;
+            z-index: 9999;
+            right: 20px;
+            top: 20px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0px 6px 18px rgba(0,0,0,0.25);
+            opacity: 0;
+            transform: translateX(120%);
+            transition: all 0.4s ease;
+        }
+
+        /* TYPES */
+        .toast.success {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+        }
+
+        .toast.warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        /* SHOW ANIMATION */
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+
+<body>
+    <form runat="server">
+
+        <!-- GLOBAL TOAST (AVAILABLE EVERYWHERE) -->
+        <div id="toast" class="toast"></div>
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="title">BECIVIC</div>
+
+            <!-- USER INFO -->
+            <div class="user-panel">
+                <asp:Label ID="lblUser" runat="server" />
+                <br />
+                <asp:Button ID="btnLogout" runat="server" Text="Logout"
+                    CssClass="logout-btn"
+                    OnClick="btnLogout_Click" />
+            </div>
+
+            <!-- NAVBAR -->
+            <div class="navbar">
+                <asp:HyperLink ID="lnkHome" runat="server" NavigateUrl="~/Home.aspx">HOME</asp:HyperLink>
+                <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="~/Login.aspx">LOGIN</asp:HyperLink>
+                <asp:HyperLink ID="lnkRegister" runat="server" NavigateUrl="~/Register.aspx">REGISTER</asp:HyperLink>
+                <asp:HyperLink ID="lnkMyComplaints" runat="server" NavigateUrl="~/MyComplaints.aspx">MY COMPLAINTS</asp:HyperLink>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            @BeCivic : Government of Jharkhand
+        </div>
+
+        <!-- TOAST SCRIPT -->
+        <script type="text/javascript">
+            function showToast(message, type) {
+
+                var toast = document.getElementById("toast");
+
+                type = type || "success";
+
+                toast.className = "toast " + type;
+                toast.innerText = message;
+
+                toast.classList.add("show");
+
+                setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 3000);
+            }
+        </script>
+
+    </form>
+</body>
+</html>
